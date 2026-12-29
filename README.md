@@ -18,7 +18,8 @@ data/
                                  Cached LLM-extracted dataset names, patient-origin
                                  countries, and data modalities per paper.
   openalex_author_cache.json     Cached OpenAlex author-enrichment responses
-                                 (retrieved June–August 2026).
+                                 (retrieved June–August 2026; one author
+                                 added December 2026).
 analyses/
   00_full_paper_analysis.py      The full analysis pipeline (single entry point).
   00_full_paper_analysis.ipynb   The same analysis as an executed, cell-by-cell
@@ -68,8 +69,8 @@ Corpus update: 27 preprints were removed because only journal and conference
 publications are eligible, and seven papers whose second-round decision was
 left blank were added (Paper_ID 2104, 2111, 2499, 2500, 2517, 2533, 2547).
 **Provisional:** the second reviewers still need to record their decisions for
-these seven, and the LLM extraction and OpenAlex lookup still need to be run
-for the new records.
+these seven, and the LLM extraction still needs to be run for them. Until then
+they count as naming no dataset. The notebook output reflects this corpus.
 
 The LLM extraction of dataset names, patient-origin countries, and data
 modalities from abstracts (`llm_dataset_extraction.py`) requires a local
