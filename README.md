@@ -12,13 +12,14 @@ data/
   paper_review_process.csv       All 4,985 screened records: Paper_ID, first/second
                                  reviewer, first/second review decision, followed by
                                  the full Dimensions metadata of each paper.
-  included_papers.csv            The analysed corpus: the 1,158 papers with an
-                                 include decision in both review rounds.
+  included_papers.csv            The analysed corpus: 1,138 papers. Preprints are
+                                 excluded (see Screening provenance).
   Papers_step_05_dataset_landscape_llm_cache.csv
                                  Cached LLM-extracted dataset names, patient-origin
                                  countries, and data modalities per paper.
   openalex_author_cache.json     Cached OpenAlex author-enrichment responses
-                                 (retrieved June–August 2026).
+                                 (retrieved June–August 2026; one author
+                                 added December 2026).
 analyses/
   00_full_paper_analysis.py      The full analysis pipeline (single entry point).
   00_full_paper_analysis.ipynb   The same analysis as an executed, cell-by-cell
@@ -51,7 +52,8 @@ Alternatively, open `analyses/00_full_paper_analysis.ipynb` to run the same
 analysis section by section.
 
 No network access is required: the OpenAlex author enrichment and the
-LLM-extracted dataset fields are fully covered by the shipped caches. (The
+LLM-extracted dataset fields are covered by the shipped caches, except for the
+newly added papers noted under Screening provenance. (The
 OpenAlex step only issues requests for authors missing from the cache; set
 `ENABLE_OPENALEX = False` in the script to skip it entirely.)
 
@@ -60,10 +62,18 @@ OpenAlex step only issues requests for authors missing from the cache; set
 Records were retrieved from the Dimensions database (January 2026; the exact
 query string is given in the paper) and screened in two review rounds.
 `data/paper_review_process.csv` is the complete screening record: one row per
-retrieved paper with both reviewers' decisions. 
+retrieved paper with the reviewers' decisions. Papers that passed the first
+round went to a second review.
+
+Corpus update: 27 preprints were removed because only journal and conference
+publications are eligible, and seven papers whose second-round decision was
+left blank were added (Paper_ID 2104, 2111, 2499, 2500, 2517, 2533, 2547).
+**Provisional:** the second reviewers still need to record their decisions for
+these seven, and the LLM extraction still needs to be run for them. Until then
+they count as naming no dataset. The notebook output reflects this corpus.
 
 The LLM extraction of dataset names, patient-origin countries, and data
 modalities from abstracts (`llm_dataset_extraction.py`) requires a local
 [Ollama](https://ollama.com) server with the `gemma3:12b` model and is only
-needed to extend or rebuild the cache — the shipped cache already covers the
-full corpus.
+needed to extend or rebuild the cache — the shipped cache covers the full
+corpus except the seven newly added papers.

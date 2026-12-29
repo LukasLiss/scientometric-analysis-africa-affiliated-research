@@ -20,7 +20,7 @@ Outputs
 Design notes
 ------------
 * The curated corpus is data/included_papers.csv: every paper with an include
-  decision in both manual review rounds (1158 papers, 2023–2025), produced by
+  decision in both manual review rounds (1138 papers, 2023–2025; preprints excluded), produced by
   analyses/prepare_review_data.py from the two review spreadsheets.
 * The LLM-extracted dataset / modality / patient-origin fields produced by
   notebook 05 are reused from the cache CSV (no LLM call is made here).
@@ -73,6 +73,7 @@ DATA_PATH = DATA / "included_papers.csv"
 LLM_CACHE_PATH = DATA / "Papers_step_05_dataset_landscape_llm_cache.csv"
 OPENALEX_CACHE = DATA / "openalex_author_cache.json"
 
+MIN_IMPACT_PAPERS = 15  # Table 1: minimum papers per institution
 ENABLE_OPENALEX = True  # set False to skip the (cached) OpenAlex enrichment
 OPENALEX_TOP_AUTHORS = 60  # number of top African-corpus authors to enrich
 OPENALEX_MAILTO = "liss@pads.rwth-aachen.de"  # polite pool
@@ -582,14 +583,16 @@ def analysis_institutions(df):
     ax.set_title("Top 20 African institutions")
     save_fig(fig, "fig10_top_institutions", "top institutions")
 
-    # Impact (mean citations / FCR) of the top-20 institutions
+    # Impact (mean citations / FCR) of institutions with at least
+    # MIN_IMPACT_PAPERS papers (a fixed threshold, so ties are never split)
+    impact_orgs = top_af[top_af >= MIN_IMPACT_PAPERS]
     impact = (
-        inst[inst["org"].isin(top_af.head(20).index)]
+        inst[inst["org"].isin(impact_orgs.index)]
         .groupby("org")[["Times cited", "FCR"]]
         .mean()
         .round(2)
     )
-    impact["papers"] = top_af.head(20)
+    impact["papers"] = impact_orgs
     impact = impact.sort_values("FCR", ascending=False)
     STATS["institution_impact_top_fcr"] = {
         str(k): {

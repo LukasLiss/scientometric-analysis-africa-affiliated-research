@@ -791,5 +791,18 @@
 "country_code": "DZ",
 "match_verified": true,
 "match_african_inst": true
+},
+"Obamiyi, Stephen E.": {
+"openalex_id": "https://openalex.org/A5082216354",
+"display_name": "Stephen Eyitayo Obamiyi",
+"works_count": 43,
+"cited_by_count": 77,
+"h_index": 4,
+"i10_index": 1,
+"orcid": null,
+"last_known_institution": "Afe Babalola University",
+"country_code": "NG",
+"match_verified": true,
+"match_african_inst": true
 }
 }
